@@ -44,7 +44,8 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          push: true
+          # Other branches only build the image, to check that it works
+          push: ${{ github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch }}
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
           platforms: |
