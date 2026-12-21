@@ -2,3 +2,9 @@ allowBuilds:
   "@fortawesome/fontawesome-common-types": false
   "@fortawesome/free-solid-svg-icons": false
   protobufjs: false
+
+overrides:
+  # Security fixes for dependencies of OpenTelemetry (through gaxios and rimraf 5)
+  # that still ask for older versions, same as in the Trifid repository
+  "glob@<14.0.6": "^14.0.6"
+  "minimatch@<11.0.8": "^11.0.8"
