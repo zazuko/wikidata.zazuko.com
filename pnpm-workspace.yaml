@@ -1,2 +1,4 @@
 allowBuilds:
-  core-js: false
+  "@fortawesome/fontawesome-common-types": false
+  "@fortawesome/free-solid-svg-icons": false
+  protobufjs: false
