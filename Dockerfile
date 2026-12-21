@@ -11,8 +11,8 @@ WORKDIR /app
 RUN apk add --no-cache tini
 
 # install dependencies
-COPY package.json package-lock.json ./
-RUN npm install --only=production
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile --prod
 COPY . .
 
 # run as node user
