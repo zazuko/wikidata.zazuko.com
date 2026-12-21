@@ -13,12 +13,12 @@ pnpm start
 
 ## Release a new version
 
-From an up-to-date `main` branch, without any uncommitted change:
+Describe your changes in a [changeset](https://github.com/changesets/changesets), choosing between `patch`, `minor` and `major`, and commit it with them:
 
 ```sh
-pnpm version patch # or: minor, major
-git push --follow-tags
+pnpm changeset
 ```
 
-The first command updates the version in `package.json`, creates a commit and adds the matching Git tag, such as `v1.4.2`.
-Once the tag is pushed, the CI builds the Docker image and publishes it with the `v1.4.2`, `v1.4`, `v1` and `latest` tags.
+Once it is on the `main` branch, a "Merge to release" pull request is opened, or updated.
+Merging it creates the tag of the new version, such as `v1.4.2`.
+The CI then builds the Docker image and publishes it with the `v1.4.2`, `v1.4`, `v1` and `latest` tags.
