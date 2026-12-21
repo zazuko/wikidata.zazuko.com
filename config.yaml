@@ -1,0 +1,53 @@
+globals:
+  datasetBaseUrl: http://www.wikidata.org/
+  endpoints:
+    default:
+      url: /query
+
+plugins:
+  welcome:
+    module: trifid-core/plugins/view.js
+    paths: /
+    methods: GET
+    config:
+      path: file:views/home.hbs
+      options:
+        title: Wikidata Trifid
+
+  yasgui:
+    module: trifid-plugin-yasgui
+    paths:
+      - /sparql
+      - /sparql/
+
+  sparql-proxy:
+    module: "@zazuko/trifid-plugin-sparql-proxy"
+    paths: /query
+    config:
+      endpointUrl: https://query-next.wikidata.org/sparql
+      headers:
+        # Wikidata rejects the default user agent of Node.js
+        # https://meta.wikimedia.org/wiki/User-Agent_policy
+        User-Agent: Trifid
+      formats:
+        ttl: "text/turtle"
+        jsonld: "application/ld+json"
+        xml: "application/rdf+xml"
+        nt: "application/n-triples"
+        trig: "application/trig"
+        csv: "text/csv"
+
+  entity-renderer:
+    module: "@zazuko/trifid-entity-renderer"
+    config:
+      # Wikidata does not use named graphs
+      showNamedGraphs: false
+      # Paths ending with a slash would otherwise be handled as containers, which
+      # needs a query that goes through all the entities of Wikidata
+      resourceNoSlash: false
+      # Wikidata uses `mul` for the labels that are the same in most languages
+      preferredLanguages: ["en", "mul", "fr", "de", "it"]
+      labelLoader:
+        chunkSize: 30
+        concurrency: 2
+        timeout: 4000
