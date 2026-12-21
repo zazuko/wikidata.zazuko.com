@@ -1917,9 +1917,6 @@ packages:
   lodash.debounce@4.0.8:
     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
 
-  lodash@4.17.21:
-    resolution: {integrity: sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==}
-
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
@@ -3728,18 +3725,18 @@ snapshots:
 
   '@types/rdfjs__environment@1.0.0':
     dependencies:
-      '@rdfjs/types': 1.1.0
+      '@rdfjs/types': 2.0.1
       '@types/node': 17.0.25
 
   '@types/rdfjs__fetch-lite@3.0.11':
     dependencies:
-      '@rdfjs/types': 1.1.0
+      '@rdfjs/types': 2.0.1
       '@types/node': 17.0.25
       '@types/rdfjs__formats': 4.0.1
 
   '@types/rdfjs__formats@4.0.1':
     dependencies:
-      '@rdfjs/types': 1.1.0
+      '@rdfjs/types': 2.0.1
       '@types/node': 17.0.25
       '@types/rdfjs__parser-jsonld': 2.1.7
       '@types/rdfjs__parser-n3': 2.0.6
@@ -4456,7 +4453,7 @@ snapshots:
   dagre@0.8.5:
     dependencies:
       graphlib: 2.1.8
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   data-uri-to-buffer@4.0.1: {}
 
@@ -4695,7 +4692,7 @@ snapshots:
 
   graphlib@2.1.8:
     dependencies:
-      lodash: 4.17.21
+      lodash: 4.18.1
 
   handlebars@4.7.10:
     dependencies:
@@ -4853,8 +4850,6 @@ snapshots:
   lodash.clonedeep@4.5.0: {}
 
   lodash.debounce@4.0.8: {}
-
-  lodash@4.17.21: {}
 
   lodash@4.18.1: {}
 
