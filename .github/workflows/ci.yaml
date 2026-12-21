@@ -7,6 +7,9 @@ on:
     tags:
       - "v*.*.*"
 
+env:
+  DOCKER_IMAGE: ghcr.io/zazuko/wikidata-zazuko-com
+
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -26,17 +29,25 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Docker meta
-        uses: zazuko/action-docker-meta@f9e65817937bf9b6da3e9c1478e8dbfb67ca7bb7 # main
         id: docker_meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          images: ghcr.io/zazuko/wikidata-zazuko-com
+          images: "${{ env.DOCKER_IMAGE }}"
+          tags: |
+            type=semver,pattern={{version}},prefix=v
+            type=semver,pattern={{major}}.{{minor}},prefix=v
+            type=semver,pattern={{major}},prefix=v
+            type=sha
 
-      - name: Build and push Docker images
-        id: docker_build
+      - name: Build and push Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: ./Dockerfile
-          push: ${{ github.event_name != 'pull_request' }}
+          push: true
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
+          platforms: |
+            linux/amd64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
